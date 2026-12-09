@@ -32,3 +32,18 @@ describe('Traditional text segmentation', () => {
     for (const query of ['豆漿', 'dou4 jiang1', 'soy milk', 'ㄉㄡㄐㄧㄤ']) expect(searchEntries([entry], query)).toEqual([entry])
   })
 })
+
+describe('graded passage boundaries', () => {
+  it('keeps each tappable headword separate from punctuation', async () => {
+    const { passages } = await import('../src/data/passages')
+    for (const passage of passages) {
+      for (const line of passage.lines) {
+        const tokens = line.split('|')
+        expect(tokens).not.toContain('')
+        for (const token of tokens) {
+          if (/\p{Script=Han}/u.test(token)) expect(token).toMatch(/^\p{Script=Han}+$/u)
+        }
+      }
+    }
+  })
+})
