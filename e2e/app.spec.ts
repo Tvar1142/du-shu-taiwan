@@ -10,6 +10,10 @@ test('iPhone-sized home and reading screens have no horizontal overflow', async 
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     }
   }
+  await page.setViewportSize({ width: 320, height: 844 })
+  await page.addStyleTag({ content: ':root { font-size: 200% !important }' })
+  expect(await page.locator('.mobile-nav small').evaluateAll((labels) =>
+    labels.every((label) => label.scrollWidth <= (label.closest('a')?.clientWidth ?? 0)))).toBe(true)
 })
 
 test('runs the three review modes, persists progress and imports and exports a backup', async ({ page }) => {
