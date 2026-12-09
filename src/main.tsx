@@ -9,6 +9,8 @@ import { dailyQueue, localDay } from './schedule'
 import { markReview } from './store'
 import Learning from './ui/Learning'
 import Review from './ui/Review'
+import { passages, type Passage } from './data/passages'
+import { ReadingHome, Reader, PastedReader } from './ui/Reading'
 import './style.css'
 
 function App() {
@@ -19,6 +21,7 @@ function App() {
   const [selected, setSelected] = useState<Entry | null>(null)
   const [custom, setCustom] = useState<string | null>(null)
   const [screen, setScreen] = useState('learn')
+  const [passage, setPassage] = useState<Passage | null>(null)
   const [session, setSession] = useState<string[]>([])
   const lexicon = useMemo(() => makeLexicon(course?.entries ?? [], entries, progress.custom), [course, entries, progress.custom])
   const blocked = useMemo(() => new Set(course?.simplified), [course])
@@ -50,10 +53,15 @@ function App() {
     setScreen('review')
   }
 
+  const known = new Set(Object.values(progress.cards)
+    .filter((card) => [...card.term].length === 1 && card.repetitions >= 2).map((card) => card.term))
+  const openReading = () => setScreen('reading')
+
   return <main className="content">
     <nav className="chip-row mb-5" aria-label="主要導覽">
       <button className="chip" onClick={() => setScreen('learn')}>學習路徑</button>
       <button className="chip" onClick={start}>今日複習</button>
+      <button className="chip" onClick={openReading}>閱讀練習</button>
       <button className="chip" onClick={() => setScreen('lookup')}>字詞查詢</button>
     </nav>
     {screen === 'lookup' && <Dictionary lexicon={lexicon} custom={progress.custom} open={setSelected}
@@ -64,6 +72,16 @@ function App() {
     {screen === 'review' && <Review terms={session} lexicon={lexicon} pool={course?.entries ?? []}
       notation={progress.preferences.notation} onBack={() => setScreen('learn')}
       save={(entry, grade) => change((state) => markReview(state, entry.term, grade, Date.now()))} />}
+    {screen === 'reading' && <ReadingHome progress={progress} open={(article) => {
+      setPassage(article); setScreen('passage')
+    }} paste={() => setScreen('paste')} />}
+    {screen === 'passage' && passage && <Reader passage={passage} lexicon={lexicon} known={known} progress={progress}
+      open={setSelected} add={setCustom} back={openReading} dictionaryStatus={status}
+      finish={async () => {
+        if (await change((state) => ({ ...state, passages: [...new Set([...state.passages, passage.id])] }))) openReading()
+      }} />}
+    {screen === 'paste' && <PastedReader lexicon={lexicon} progress={progress} known={known} weights={course?.weights ?? {}}
+      blocked={blocked} open={setSelected} add={setCustom} back={openReading} dictionaryStatus={status} />}
     {selected && <EntryDetail key={selected.term} entry={selected} notation="zhuyin" lexicon={lexicon}
       saved={progress.saved.includes(selected.term)} onOpen={setSelected} onClose={() => setSelected(null)}
       onSave={() => { void change((state) => ({ ...state, saved: state.saved.includes(selected.term)
