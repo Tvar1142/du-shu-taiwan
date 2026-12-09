@@ -1,6 +1,6 @@
 # 讀島 · 臺灣華語閱讀
 
-An offline-first reading app for adults who already speak Mandarin and want to recognize Traditional Chinese as used in Taiwan. The interface, examples and original passages are in Traditional Chinese. Supplemental lookup entries may have English glosses.
+An offline-first reading app for adults who already speak Mandarin and want to recognize Traditional Chinese as used in Taiwan. The navigation and main practice controls include English alongside Traditional Chinese. Examples and original passages use Traditional Chinese, and review answers and dictionary entries show English glosses when available.
 
 ## Install on iPhone
 

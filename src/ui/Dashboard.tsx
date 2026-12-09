@@ -4,6 +4,7 @@ import { levels } from '../data/types'
 import { localDay, streak } from '../schedule'
 import type { Progress } from '../store'
 import { PassageCard } from './Reading'
+import { Bilingual } from './shared'
 
 export default function Dashboard({ progress, due, fresh, known, coverage, start, learn, reading, open, metrics, now }: {
   progress: Progress; due: number; fresh: number; known: number; coverage: number
@@ -17,7 +18,7 @@ export default function Dashboard({ progress, due, fresh, known, coverage, start
     <div className="welcome">
       <div className="welcome-copy">
         <h1>今天想讀點什麼？</h1>
-        <p>把會說的話，變成讀得懂的字。</p>
+        <p lang="en">Practice reading Traditional Chinese. Start with a short review, or tap a word in a story to look it up.</p>
       </div>
       <button type="button" className="welcome-level" onClick={learn}><Layers3 size={16} />{current.band}<ChevronRight size={15} /></button>
     </div>
@@ -32,7 +33,7 @@ export default function Dashboard({ progress, due, fresh, known, coverage, start
           <span><span className="status-dot soft" />新字詞 <b>{fresh}</b></span>
         </div>
         <button className="button primary hero-button" type="button" onClick={total ? start : learn}>
-          {total ? '開始複習' : '探索學習路徑'}<ArrowRight size={19} />
+          <Bilingual english={total ? 'Start review' : 'Explore lessons'}>{total ? '開始複習' : '探索學習路徑'}</Bilingual><ArrowRight size={19} />
         </button>
       </div>
     </section>
@@ -52,7 +53,7 @@ export default function Dashboard({ progress, due, fresh, known, coverage, start
     <section className="dashboard-section reading-suggestions" aria-labelledby="suggested-title">
       <div className="section-heading">
         <div><h2 id="suggested-title">讀點生活文字</h2><p>從熟悉的臺灣日常開始。</p></div>
-        <button className="text-button" type="button" onClick={reading}>所有文章<ChevronRight size={16} /></button>
+        <button className="text-button" type="button" onClick={reading}><Bilingual english="All readings">所有文章</Bilingual><ChevronRight size={16} /></button>
       </div>
       <div className="passage-grid">{[passages[0], passages[2], passages[1]].map((passage) =>
         <PassageCard key={passage.id} passage={passage} onClick={() => open(passage)} complete={progress.passages.includes(passage.id)} />)}</div>

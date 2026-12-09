@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { levels } from '../data/types'
 import { addDays, localDay, streak } from '../schedule'
 import { exportBackup, parseBackup, type Preferences, type Progress } from '../store'
-import { Dialog, Hint, PageIntro } from './shared'
+import { Bilingual, Dialog, Hint, PageIntro } from './shared'
 
 export function Metrics({ progress, known, coverage, now }: {
   progress: Progress; known: number; coverage: number; now: number
@@ -14,7 +14,7 @@ export function Metrics({ progress, known, coverage, now }: {
   const maximum = Math.max(...counts, 1)
   const formatter = new Intl.DateTimeFormat('zh-TW', { weekday: 'short', month: 'numeric', day: 'numeric' })
   return <div className="page-flow">
-    <PageIntro title="學習進度" description="每次認出一個字，都是進步。" />
+    <PageIntro title="學習進度" english="Progress" description="每次認出一個字，都是進步。" />
     <div className="stats-grid">
       {[['連續練習', streak(progress.days, now) + ' 天'], ['已熟悉的字', known + ' 字'], ['常見文字覆蓋率', coverage.toFixed(1) + '%']]
         .map(([label, value]) => <section className="panel padded metric-summary" key={label}><p>{label}</p><h2>{value}</h2></section>)}
@@ -48,19 +48,19 @@ export default function Settings({ progress, change, restore, blocked }: {
     } catch (error) { setMessage(error instanceof SyntaxError ? '這個檔案不是有效的 JSON。' : (error as Error).message) }
   }
   return <div className="page-flow">
-    <PageIntro title="設定" description="調整練習方式，讓每天的閱讀更順手。" />
+    <PageIntro title="設定" english="Settings" description="調整練習方式，讓每天的閱讀更順手。" />
     <section className="panel padded">
       <h2>學習偏好</h2>
       <div className="settings-list">
-        <label><span>讀音標示</span><select value={preferences.notation} onChange={(event) => change({ notation: event.target.value as Preferences['notation'] })}>
-          <option value="zhuyin">注音</option><option value="pinyin">拼音</option></select></label>
-        <label><span>閱讀時的讀音提示</span><select value={preferences.reading} onChange={(event) => change({ reading: event.target.value as Preferences['reading'] })}>
+        <label><Bilingual english="Pronunciation guide">讀音標示</Bilingual><select value={preferences.notation} onChange={(event) => change({ notation: event.target.value as Preferences['notation'] })}>
+          <option value="zhuyin">注音 · Zhuyin</option><option value="pinyin">拼音 · Pinyin</option></select></label>
+        <label><Bilingual english="Reading hints">閱讀時的讀音提示</Bilingual><select value={preferences.reading} onChange={(event) => change({ reading: event.target.value as Preferences['reading'] })}>
           <option value="unknown">只顯示陌生詞</option><option value="always">一律顯示</option><option value="never">關閉</option></select></label>
-        <label><span>每日新卡上限</span><select value={preferences.newLimit} onChange={(event) => change({ newLimit: Number(event.target.value) })}>
+        <label><Bilingual english="Daily new cards">每日新卡上限</Bilingual><select value={preferences.newLimit} onChange={(event) => change({ newLimit: Number(event.target.value) })}>
           {Array.from({ length: 31 }, (_, value) => <option key={value} value={value}>{value} 張</option>)}</select></label>
-        <label><span>目前程度</span><select value={preferences.level} onChange={(event) => change({ level: Number(event.target.value) })}>
+        <label><Bilingual english="Current level">目前程度</Bilingual><select value={preferences.level} onChange={(event) => change({ level: Number(event.target.value) })}>
           {levels.map((level, index) => <option key={level.band} value={index + 1}>{level.band}</option>)}</select></label>
-        <label><span>外觀</span><select value={preferences.theme} onChange={(event) => change({ theme: event.target.value as Preferences['theme'] })}>
+        <label><Bilingual english="Appearance">外觀</Bilingual><select value={preferences.theme} onChange={(event) => change({ theme: event.target.value as Preferences['theme'] })}>
           <option value="system">跟隨裝置</option><option value="light">淺色</option><option value="dark">深色</option></select></label>
       </div>
     </section>
@@ -68,8 +68,8 @@ export default function Settings({ progress, change, restore, blocked }: {
       <h2 className="heading-icon"><HardDrive size={22} />進度備份</h2>
       <p className="muted">進度只儲存在這個裝置的瀏覽器裡。換裝置前，可以先下載備份。</p>
       <div className="actions settings-actions">
-        <button className="button primary" onClick={() => { exportBackup(progress); setMessage('已準備下載備份。') }}><Download size={18} />匯出備份</button>
-        <button className="button secondary" onClick={() => input.current?.click()}><FileUp size={18} />匯入備份</button>
+        <button className="button primary" onClick={() => { exportBackup(progress); setMessage('已準備下載備份。') }}><Download size={18} /><Bilingual english="Export backup">匯出備份</Bilingual></button>
+        <button className="button secondary" onClick={() => input.current?.click()}><FileUp size={18} /><Bilingual english="Import backup">匯入備份</Bilingual></button>
         <input ref={input} type="file" accept=".json,application/json" hidden aria-label="選擇備份檔案"
           onChange={(event) => { void read(event.target.files?.[0]); event.target.value = '' }} />
       </div>

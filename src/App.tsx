@@ -8,7 +8,7 @@ import { dailyQueue, localDay, type Grade } from './schedule'
 import { loadProgress, markReview, updateProgress, type Progress } from './store'
 import Dashboard from './ui/Dashboard'
 import { PastedReader, Reader, ReadingHome } from './ui/Reading'
-import { Empty } from './ui/shared'
+import { Bilingual, Empty } from './ui/shared'
 
 const Dictionary = lazy(() => import('./ui/Dictionary'))
 const CustomWord = lazy(() => import('./ui/Dictionary').then(({ CustomWord }) => ({ default: CustomWord })))
@@ -20,12 +20,12 @@ const Review = lazy(() => import('./ui/Review'))
 const Settings = lazy(() => import('./ui/Settings'))
 
 const nav = [
-  { id: 'home', label: '首頁', icon: House },
-  { id: 'learn', label: '學習路徑', mobile: '學習', icon: Layers3 },
-  { id: 'reading', label: '閱讀練習', mobile: '閱讀', icon: BookOpen },
-  { id: 'dictionary', label: '字詞查詢', mobile: '查字', icon: Search },
-  { id: 'progress', label: '學習進度', icon: TrendingUp },
-  { id: 'settings', label: '設定', icon: Settings2 },
+  { id: 'home', label: '首頁', english: 'Home', icon: House },
+  { id: 'learn', label: '學習路徑', english: 'Learn', mobile: '學習', icon: Layers3 },
+  { id: 'reading', label: '閱讀練習', english: 'Read', mobile: '閱讀', icon: BookOpen },
+  { id: 'dictionary', label: '字詞查詢', english: 'Lookup', mobile: '查字', icon: Search },
+  { id: 'progress', label: '學習進度', english: 'Progress', icon: TrendingUp },
+  { id: 'settings', label: '設定', english: 'Settings', icon: Settings2 },
 ] as const
 
 const externalChange = typeof BroadcastChannel === 'function' ? new BroadcastChannel('du-shu-progress') : undefined
@@ -149,13 +149,13 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
       <a className="brand" href="#home"><span className="brand-icon"><BookOpen size={23} strokeWidth={1.75} /></span>
         <span><strong>讀島</strong><small>臺灣華語閱讀</small></span></a>
       <nav aria-label="主要導覽" className="desktop-nav">
-        {nav.slice(0, 5).map(({ id, label, icon: Icon }) => <a href={'#' + id} aria-current={active === id ? 'page' : undefined} key={id}>
-          <Icon size={20} strokeWidth={1.8} /><span>{label}</span></a>)}
+        {nav.slice(0, 5).map(({ id, label, english, icon: Icon }) => <a href={'#' + id} aria-current={active === id ? 'page' : undefined} key={id}>
+          <Icon size={20} strokeWidth={1.8} /><Bilingual english={english}>{label}</Bilingual></a>)}
       </nav>
       <div className="sidebar-bottom">
         <nav className="desktop-nav secondary-nav" aria-label="設定與關於">
-          <a href="#settings" aria-current={active === 'settings' ? 'page' : undefined}><Settings2 size={20} strokeWidth={1.8} />設定</a>
-          <a href="#about" aria-current={active === 'about' ? 'page' : undefined}><CircleHelp size={20} strokeWidth={1.8} />關於讀島</a>
+          <a href="#settings" aria-current={active === 'settings' ? 'page' : undefined}><Settings2 size={20} strokeWidth={1.8} /><Bilingual english="Settings">設定</Bilingual></a>
+          <a href="#about" aria-current={active === 'about' ? 'page' : undefined}><CircleHelp size={20} strokeWidth={1.8} /><Bilingual english="About">關於讀島</Bilingual></a>
         </nav>
       </div>
     </aside>
@@ -165,8 +165,8 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
           <a href="#home" className="mobile-brand"><span className="brand-icon"><BookOpen size={20} /></span>讀島</a>
           <span className="topbar-title">{activeTitle}</span>
           <div className="topbar-actions">
-            {offline && <span className="offline-chip"><CloudOff size={15} />可離線使用</span>}
-            <a href={isSettings ? '#about' : '#settings'} className="icon-button mobile-settings" aria-label={isSettings ? '關於讀島' : '設定'}>
+            {offline && <span className="offline-chip"><CloudOff size={15} /><Bilingual english="Ready offline">可離線使用</Bilingual></span>}
+            <a href={isSettings ? '#about' : '#settings'} className="icon-button mobile-settings" aria-label={isSettings ? '關於讀島 About' : '設定 Settings'}>
               {isSettings ? <CircleHelp size={21} /> : <Settings2 size={21} />}</a>
           </div>
         </div>
@@ -206,7 +206,7 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
     </div>
     <nav className="mobile-nav" aria-label="主要導覽">
       {nav.slice(0, 5).map((item) => <a key={item.id} href={'#' + item.id} aria-current={item.id === active ? 'page' : undefined}>
-        <item.icon size={21} strokeWidth={1.8} /><span>{'mobile' in item ? item.mobile : item.id === 'progress' ? '進度' : item.label}</span></a>)}
+        <item.icon size={21} strokeWidth={1.8} /><Bilingual english={item.english}>{'mobile' in item ? item.mobile : item.id === 'progress' ? '進度' : item.label}</Bilingual></a>)}
     </nav>
     <Suspense fallback={<p className="dialog-loading" role="status">正在載入詞條…</p>}>
     {selection && <EntryDetail key={selection.term} entry={selection} notation={progress.preferences.notation}

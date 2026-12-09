@@ -3,7 +3,7 @@ import { BookOpen, Eye, Play, Plus, Search } from 'lucide-react'
 import { dataFile, searchEntries } from '../data/catalog'
 import type { Entry } from '../data/types'
 import { validCustomFields, validTerm, type Preferences } from '../store'
-import { Dialog, Empty, EntryRow, Hint, PageIntro, pronunciation, SaveButton, WordAudio, type OpenEntry } from './shared'
+import { Bilingual, Dialog, Empty, EntryRow, Hint, PageIntro, pronunciation, SaveButton, WordAudio, WordMeaning, type OpenEntry } from './shared'
 
 type StrokeData = { strokes: string[]; medians: number[][][] }
 
@@ -54,9 +54,9 @@ export function EntryDetail({ entry, notation, lexicon, saved, onSave, onOpen, o
     <div className="word-detail">
       <h3 className="han">{entry.term}</h3>
       <p className="pronunciation">
-        {revealed ? pronunciation(entry, notation) : <button className="button subtle" onClick={() => setRevealed(true)}><Eye size={17} />顯示讀音</button>}
+        {revealed ? pronunciation(entry, notation) : <button className="button subtle" onClick={() => setRevealed(true)}><Eye size={17} /><Bilingual english="Show pronunciation">顯示讀音</Bilingual></button>}
       </p>
-      <p className="definition" lang={entry.meaning === entry.english ? 'en' : undefined}>{entry.meaning}</p>
+      <div className="definition"><WordMeaning entry={entry} /></div>
       {entry.example && <p className="example">{entry.example}</p>}
       <div className="actions"><WordAudio term={entry.term} /><SaveButton saved={saved} onClick={onSave} /></div>
     </div>
@@ -120,9 +120,9 @@ export default function Dictionary({ lexicon, custom, open, add, ready, retry }:
   const deferredQuery = useDeferredValue(query)
   const results = useMemo(() => searchEntries(lexicon.values(), deferredQuery), [lexicon, deferredQuery])
   return <div className="page-flow">
-    <PageIntro title="字詞查詢" description="找出耳熟的聲音對應哪些字。" action={<button className="button secondary" onClick={add}><Plus size={18} />自訂生詞</button>} />
+    <PageIntro title="字詞查詢" english="Dictionary" description="找出耳熟的聲音對應哪些字。" action={<button className="button secondary" onClick={add}><Plus size={18} /><Bilingual english="Add a word">自訂生詞</Bilingual></button>} />
     <section className="panel padded">
-      <label className="searchbox"><Search size={21} /><input type="search" aria-label="搜尋字詞" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜尋繁體字、注音、拼音或英文" /></label>
+      <label className="searchbox"><Search size={21} /><input type="search" aria-label="搜尋字詞 Search dictionary" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Traditional Chinese, Zhuyin, Pinyin, or English" lang="en" /></label>
       {ready === 'loading' && <p role="status" className="muted">正在載入完整字典…</p>}
       {ready === 'error' && <button className="button secondary" onClick={retry}>重新載入字典</button>}
       {query.trim() ? <div className="entry-list">

@@ -6,25 +6,36 @@ import type { Preferences } from '../store'
 
 export type OpenEntry = (entry: Entry) => void
 
+export function Bilingual({ children, english }: { children: ReactNode; english: string }) {
+  return <span className="bilingual"><span>{children}</span><small lang="en">{english}</small></span>
+}
+
+export function WordMeaning({ entry }: { entry: Entry }) {
+  return <>
+    <p lang={entry.meaning === entry.english ? 'en' : undefined}>{entry.meaning}</p>
+    {entry.english && entry.english !== entry.meaning && <p className="muted english-help" lang="en">{entry.english}</p>}
+  </>
+}
+
 export function pronunciation(entry: Entry, notation: Preferences['notation']) {
   return (notation === 'pinyin' ? entry.pinyin : entry.zhuyin) || entry.zhuyin || entry.pinyin
 }
 
-export function WordAudio({ term, label = '播放讀音', onFailure }: {
-  term: string; label?: string; onFailure?: () => void
+export function WordAudio({ term, label = '播放讀音', english = 'Play audio', onFailure }: {
+  term: string; label?: string; english?: string; onFailure?: () => void
 }) {
   const [failed, setFailed] = useState(false)
   return <div className="audio-control">
     <button className="button secondary" type="button" onClick={() => {
       setFailed(false)
       speak(term, () => { setFailed(true); onFailure?.() })
-    }}><Volume2 size={18} />{label}</button>
-    {failed && <small role="status">目前無法播放語音。</small>}
+    }}><Volume2 size={18} /><Bilingual english={english}>{label}</Bilingual></button>
+    {failed && <small role="status"><Bilingual english="Audio is unavailable.">目前無法播放語音。</Bilingual></small>}
   </div>
 }
 
-export function PageIntro({ title, description, action }: { title: string; description: string; action?: ReactNode }) {
-  return <div className="page-intro"><div><h1>{title}</h1><p>{description}</p></div>{action}</div>
+export function PageIntro({ title, description, english, action }: { title: string; description: string; english?: string; action?: ReactNode }) {
+  return <div className="page-intro"><div><h1>{english ? <Bilingual english={english}>{title}</Bilingual> : title}</h1><p>{description}</p></div>{action}</div>
 }
 
 export function Back({ children, onClick }: { children: ReactNode; onClick: () => void }) {
@@ -52,7 +63,7 @@ export function Dialog({ title, children, close }: { title: string; children: Re
   return <dialog ref={ref} className="dialog" aria-label={title} onCancel={close}
     onClick={(event) => { if (event.target === event.currentTarget) close() }}>
     <div className="dialog-body">
-      <div className="dialog-header"><h2>{title}</h2><button type="button" className="icon-button" aria-label="關閉" onClick={close}><X /></button></div>
+      <div className="dialog-header"><h2>{title}</h2><button type="button" className="icon-button" aria-label="關閉 Close" onClick={close}><X /></button></div>
       {children}
     </div>
   </dialog>
@@ -60,7 +71,7 @@ export function Dialog({ title, children, close }: { title: string; children: Re
 
 export function SaveButton({ saved, onClick }: { saved: boolean; onClick: () => void }) {
   return <button className="button secondary" onClick={onClick} aria-pressed={saved}>
-    {saved ? <Info size={17} /> : <Plus size={17} />}{saved ? '已加入複習' : '加入複習'}
+    {saved ? <Info size={17} /> : <Plus size={17} />}<Bilingual english={saved ? 'Added to review' : 'Add to review'}>{saved ? '已加入複習' : '加入複習'}</Bilingual>
   </button>
 }
 

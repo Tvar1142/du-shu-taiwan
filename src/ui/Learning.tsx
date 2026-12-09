@@ -10,7 +10,7 @@ export default function Learning({ course, progress, onLevel, open, start }: {
   const [expanded, setExpanded] = useState<number | null>(progress.preferences.level)
   const [limit, setLimit] = useState(18)
   return <div className="page-flow">
-    <PageIntro title="學習路徑" description="從生活裡最常見的字開始，連著熟悉的詞一起認。" />
+    <PageIntro title="學習路徑" english="Learning path" description="從生活裡最常見的字開始，連著熟悉的詞一起認。" />
     {levels.map((level, index) => {
       const number = index + 1
       const entries = course.filter((entry) => entry.level === number)
