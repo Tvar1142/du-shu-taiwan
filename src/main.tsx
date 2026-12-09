@@ -5,6 +5,10 @@ import { loadCourse, loadDictionary, makeLexicon, type CourseData } from './data
 import type { Entry } from './data/types'
 import { initialProgress, loadProgress, updateProgress, type Progress } from './store'
 import Dictionary, { CustomWord, EntryDetail } from './ui/Dictionary'
+import { dailyQueue, localDay } from './schedule'
+import { markReview } from './store'
+import Learning from './ui/Learning'
+import Review from './ui/Review'
 import './style.css'
 
 function App() {
@@ -14,7 +18,8 @@ function App() {
   const [progress, setProgress] = useState(initialProgress)
   const [selected, setSelected] = useState<Entry | null>(null)
   const [custom, setCustom] = useState<string | null>(null)
-  const [screen, setScreen] = useState('lookup')
+  const [screen, setScreen] = useState('learn')
+  const [session, setSession] = useState<string[]>([])
   const lexicon = useMemo(() => makeLexicon(course?.entries ?? [], entries, progress.custom), [course, entries, progress.custom])
   const blocked = useMemo(() => new Set(course?.simplified), [course])
 
@@ -36,12 +41,29 @@ function App() {
     catch { return false }
   }
 
+  function start() {
+    const now = Date.now()
+    const order = [...new Set([...progress.saved, ...(course?.entries ?? []).filter((entry) =>
+      (entry.level ?? 1) <= progress.preferences.level).map((entry) => entry.term), ...Object.keys(progress.cards)])]
+    setSession(dailyQueue(progress.cards, order.filter((term) => lexicon.has(term)), progress.preferences.newLimit,
+      progress.days[localDay(now)]?.newCards ?? 0, now).terms)
+    setScreen('review')
+  }
+
   return <main className="content">
     <nav className="chip-row mb-5" aria-label="主要導覽">
+      <button className="chip" onClick={() => setScreen('learn')}>學習路徑</button>
+      <button className="chip" onClick={start}>今日複習</button>
       <button className="chip" onClick={() => setScreen('lookup')}>字詞查詢</button>
     </nav>
     {screen === 'lookup' && <Dictionary lexicon={lexicon} custom={progress.custom} open={setSelected}
       ready={status} retry={initialize} add={() => setCustom('')} />}
+    {screen === 'learn' && course && <Learning course={course.entries} progress={progress}
+      onLevel={(level) => { void change((state) => ({ ...state, preferences: { ...state.preferences, level } })) }}
+      open={setSelected} start={start} />}
+    {screen === 'review' && <Review terms={session} lexicon={lexicon} pool={course?.entries ?? []}
+      notation={progress.preferences.notation} onBack={() => setScreen('learn')}
+      save={(entry, grade) => change((state) => markReview(state, entry.term, grade, Date.now()))} />}
     {selected && <EntryDetail key={selected.term} entry={selected} notation="zhuyin" lexicon={lexicon}
       saved={progress.saved.includes(selected.term)} onOpen={setSelected} onClose={() => setSelected(null)}
       onSave={() => { void change((state) => ({ ...state, saved: state.saved.includes(selected.term)
