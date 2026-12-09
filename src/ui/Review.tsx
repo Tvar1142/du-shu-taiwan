@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Eye, PartyPopper } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Entry } from '../data/types'
 import type { Grade } from '../schedule'
 import type { Preferences } from '../store'
@@ -80,17 +80,22 @@ function CardPrompt({ entry, pool, mode: initialMode, notation, save }: {
   </section>
 }
 
-export default function Review({ terms, lexicon, pool, notation, save, onBack }: {
+export default function Review({ terms: queued, lexicon, pool, notation, save, onBack }: {
   terms: string[]; lexicon: Map<string, Entry>; pool: Entry[]; notation: Preferences['notation']
   save: (entry: Entry, grade: Grade) => Promise<boolean>; onBack: () => void
 }) {
+  const [terms] = useState(queued)
   const [index, setIndex] = useState(0)
+  const focusTarget = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (index) focusTarget.current?.focus()
+  }, [index])
   const entry = lexicon.get(terms[index])
   if (!entry) return <div className="review-wrap">
     <Back onClick={onBack}>回到首頁</Back>
     <section className="panel review-card completion">
       <span className="success-icon">{terms.length ? <PartyPopper size={34} /> : <Check size={34} />}</span>
-      <h1>{terms.length ? '今天又多認識了一些字！' : '目前沒有待複習的字詞'}</h1>
+      <h1 tabIndex={-1} ref={focusTarget}>{terms.length ? '今天又多認識了一些字！' : '目前沒有待複習的字詞'}</h1>
       <p>{terms.length ? `你完成了 ${index} 張。先休息一下，準備好再繼續。` : '到學習路徑看看，或稍後再回來。'}</p>
       <button className="button primary" onClick={onBack}>回到首頁<ArrowRight size={18} /></button>
     </section>
@@ -98,7 +103,7 @@ export default function Review({ terms, lexicon, pool, notation, save, onBack }:
   const mode: Mode = index % 3 === 1 ? 'audio' : index % 3 === 2 && entry.example?.includes(entry.term) ? 'context' : 'recall'
   return <div className="review-wrap">
     <Back onClick={onBack}>離開複習</Back>
-    <div className="review-progress"><span>今日複習</span><span>{index + 1} / {terms.length}</span></div>
+    <div className="review-progress" tabIndex={-1} ref={focusTarget}><span>今日複習</span><span>{index + 1} / {terms.length}</span></div>
     <progress className="progress-track" aria-label="複習進度" value={index} max={terms.length} />
     <CardPrompt key={entry.term} entry={entry} pool={pool} mode={mode} notation={notation} save={async (grade) => {
       if (await save(entry, grade)) setIndex((current) => current + 1)

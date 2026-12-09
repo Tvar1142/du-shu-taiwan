@@ -26,7 +26,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{html,css,js,png,webp,json,woff2}'],
+        globPatterns: ['**/*.{html,css,js,png,webp,json,woff2,txt,TXT}'],
         cleanupOutdatedCaches: true,
       },
     }),

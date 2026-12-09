@@ -89,9 +89,9 @@ export function parseBackup(source: string, blocked: Set<number>): Progress {
   const { preferences, cards, custom, saved, days, passages } = data
   if (!record(preferences) || !record(cards) || !record(days) || !Array.isArray(custom)
     || !Array.isArray(saved) || !Array.isArray(passages)
-    || !['zhuyin', 'pinyin'].includes(String(preferences.notation))
-    || !['always', 'unknown', 'never'].includes(String(preferences.reading))
-    || !['system', 'light', 'dark'].includes(String(preferences.theme))
+    || typeof preferences.notation !== 'string' || !['zhuyin', 'pinyin'].includes(preferences.notation)
+    || typeof preferences.reading !== 'string' || !['always', 'unknown', 'never'].includes(preferences.reading)
+    || typeof preferences.theme !== 'string' || !['system', 'light', 'dark'].includes(preferences.theme)
     || !integer(preferences.newLimit, 0, 30) || !integer(preferences.level, 1, 4)) {
     throw new Error('這份備份的設定不完整。')
   }

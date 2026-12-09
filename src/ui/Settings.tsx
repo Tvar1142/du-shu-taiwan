@@ -105,7 +105,7 @@ export function About() {
         <li>英文釋義改編自 <a href="https://cc-cedict.org/wiki/" target="_blank" rel="noreferrer">CC-CEDICT</a>，由 MDBG 發布。CEDICT 著作權為 Paul Andrew Denisowski（1997–1998），沿用 CC BY-SA 4.0。</li>
         <li>字頻取自 Hermit Dave 的 <a href="https://github.com/hermitdave/FrequencyWords/tree/master/content/2018/zh_tw" target="_blank" rel="noreferrer">FrequencyWords 繁體中文字幕統計</a>，彙整資料沿用 CC BY-SA 4.0。</li>
         <li>部分字形拆解改編自 Shaunak Kishore 的 <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noreferrer">Make Me a Hanzi</a>（LGPL-3.0 或其後版本）。字形篩選取用 <a href="https://www.unicode.org/license.txt" target="_blank" rel="noreferrer">Unicode Unihan</a>（Unicode License v3）。</li>
-        <li>筆順向量來自 <a href="https://github.com/chanind/hanzi-writer-data" target="_blank" rel="noreferrer">Hanzi Writer Data</a>，衍生自 Make Me a Hanzi 與文鼎科技字型，採文鼎公眾授權條款。</li>
+        <li>筆順向量來自 <a href="https://github.com/chanind/hanzi-writer-data" target="_blank" rel="noreferrer">Hanzi Writer Data</a>，衍生自 Make Me a Hanzi 與文鼎科技字型，採<a href={import.meta.env.BASE_URL + 'licenses/ARPHICPL.TXT'}>文鼎公眾授權條款</a>。</li>
         <li>讀島原創課文、詞義與字形提示採 CC BY 4.0，署名讀島貢獻者。</li>
       </ul>
     </section>

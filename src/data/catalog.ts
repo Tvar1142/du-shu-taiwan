@@ -37,9 +37,11 @@ export function makeLexicon(course: Entry[], dictionary: Entry[], custom: Entry[
 }
 
 export function normalizeSearch(value: string) {
-  return value.toLowerCase().replaceAll('ü', 'v').normalize('NFD')
+  return value.toLowerCase().normalize('NFD').replace(/u(?=[\p{M}]*\u0308)/gu, 'v')
     .replace(/[\p{M}\sˊˇˋ˙1-5'’-]/gu, '')
 }
+
+const searchable = new WeakMap<Entry, string[]>()
 
 export function searchEntries(entries: Iterable<Entry>, input: string, limit = 45) {
   const query = normalizeSearch(input.trim())
@@ -48,8 +50,11 @@ export function searchEntries(entries: Iterable<Entry>, input: string, limit = 4
   const prefix: Entry[] = []
   const partial: Entry[] = []
   for (const entry of entries) {
-    const fields = [entry.term, entry.zhuyin, entry.pinyin, entry.english ?? '', entry.meaning]
-      .map(normalizeSearch)
+    let fields = searchable.get(entry)
+    if (!fields) {
+      fields = [entry.term, entry.zhuyin, entry.pinyin, entry.english ?? '', entry.meaning].map(normalizeSearch)
+      searchable.set(entry, fields)
+    }
     if (fields.includes(query)) exact.push(entry)
     else if (fields.some((field) => field.startsWith(query)) && prefix.length < limit) prefix.push(entry)
     else if (fields.some((field) => field.includes(query)) && partial.length < limit) partial.push(entry)

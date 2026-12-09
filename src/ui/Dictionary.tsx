@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { BookOpen, Eye, Play, Plus, Search } from 'lucide-react'
 import { dataFile, searchEntries } from '../data/catalog'
 import type { Entry } from '../data/types'
@@ -117,7 +117,8 @@ export default function Dictionary({ lexicon, custom, open, add, ready, retry }:
   lexicon: Map<string, Entry>; custom: Entry[]; open: OpenEntry; add: () => void; ready: 'loading' | 'ready' | 'error'; retry: () => void
 }) {
   const [query, setQuery] = useState('')
-  const results = useMemo(() => searchEntries(lexicon.values(), query), [lexicon, query])
+  const deferredQuery = useDeferredValue(query)
+  const results = useMemo(() => searchEntries(lexicon.values(), deferredQuery), [lexicon, deferredQuery])
   return <div className="page-flow">
     <PageIntro title="字詞查詢" description="找出耳熟的聲音對應哪些字。" action={<button className="button secondary" onClick={add}><Plus size={18} />自訂生詞</button>} />
     <section className="panel padded">

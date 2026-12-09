@@ -1,0 +1,66 @@
+import { expect, test } from '@playwright/test'
+
+test('iPhone-sized home and reading screens have no horizontal overflow', async ({ page }) => {
+  for (const width of [320, 375, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: '今日複習' })).toBeVisible()
+    for (const destination of ['首頁', '閱讀']) {
+      await page.getByRole('navigation', { name: '主要導覽' }).getByRole('link', { name: destination, exact: true }).click()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  }
+})
+
+test('runs the three review modes, persists progress and imports and exports a backup', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('button', { name: '開始複習' }).click()
+  await page.getByRole('button', { name: '顯示答案' }).click()
+  await page.getByRole('button', { name: '記得', exact: true }).click()
+  await expect(page.getByRole('heading', { name: '你聽到哪個字詞？' })).toBeVisible()
+  await page.getByRole('button', { name: '我們', exact: true }).click()
+  await expect(page.getByText('答對了！')).toBeVisible()
+  await page.getByRole('button', { name: '下一張' }).click()
+  await expect(page.getByRole('heading', { name: '這句話裡的字詞是什麼意思？' })).toBeVisible()
+  await page.getByRole('button', { name: '正在聽話的人' }).click()
+  await page.getByRole('button', { name: '下一張' }).click()
+  await page.getByRole('button', { name: '離開複習' }).click()
+  await page.reload()
+  await expect(page.getByText('今天已練習 3 張字詞卡。')).toBeVisible()
+  await page.getByRole('link', { name: '設定' }).click()
+  await page.getByLabel('外觀').selectOption('dark')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  const downloaded = page.waitForEvent('download')
+  await page.getByRole('button', { name: '匯出備份' }).click()
+  const backup = await downloaded
+  const path = await backup.path()
+  await page.getByLabel('選擇備份檔案').setInputFiles(path)
+  await page.getByRole('button', { name: '確認還原' }).click()
+  await expect(page.getByText('已還原學習進度。')).toBeVisible()
+})
+
+test('looks up Traditional words, plays stroke data and reads pasted text offline', async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await expect(page.getByText('可離線使用')).toBeVisible({ timeout: 30_000 })
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: '今日複習' })).toBeVisible()
+  await page.getByRole('link', { name: '查字', exact: true }).click()
+  await page.getByRole('searchbox').fill('學')
+  await page.getByRole('button', { name: '學 學習或模仿', exact: true }).click()
+  await page.getByRole('button', { name: '顯示讀音' }).click()
+  await expect(page.getByText('ㄒㄩㄝˊ', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: '播放筆順' }).click()
+  await expect(page.getByRole('img', { name: '學的筆順' }).locator('svg')).toBeVisible()
+  await page.getByRole('button', { name: '加入複習', exact: true }).click()
+  await expect(page.getByRole('button', { name: '已加入複習', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: '關閉' }).click()
+  await page.getByRole('link', { name: '閱讀', exact: true }).click()
+  await page.getByRole('button', { name: '貼上文字' }).click()
+  await page.getByLabel('貼上繁體中文').fill('我去便利商店買豆漿。')
+  await page.getByRole('button', { name: '分析文字' }).click()
+  await page.getByRole('button', { name: '便利商店，查看詞義' }).click()
+  await expect(page.getByText('可以快速買日用品和食物的店')).toBeVisible()
+})

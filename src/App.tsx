@@ -1,18 +1,20 @@
 import { BookOpen, CircleHelp, CloudOff, House, Layers3, Search, Settings2, TrendingUp } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { warmVoices } from './audio'
-import { loadCourse, loadDictionary, makeLexicon, type CourseData } from './data/catalog'
+import { dataFile, loadCourse, loadDictionary, makeLexicon, type CourseData } from './data/catalog'
 import { passages, type Passage } from './data/passages'
 import type { Entry } from './data/types'
 import { dailyQueue, localDay, type Grade } from './schedule'
 import { loadProgress, markReview, updateProgress, type Progress } from './store'
 import Dashboard from './ui/Dashboard'
-import { CustomWord, EntryDetail } from './ui/Dictionary'
 import { PastedReader, Reader, ReadingHome } from './ui/Reading'
-import { About, Metrics } from './ui/Settings'
 import { Empty } from './ui/shared'
 
 const Dictionary = lazy(() => import('./ui/Dictionary'))
+const CustomWord = lazy(() => import('./ui/Dictionary').then(({ CustomWord }) => ({ default: CustomWord })))
+const EntryDetail = lazy(() => import('./ui/Dictionary').then(({ EntryDetail }) => ({ default: EntryDetail })))
+const About = lazy(() => import('./ui/Settings').then(({ About }) => ({ default: About })))
+const Metrics = lazy(() => import('./ui/Settings').then(({ Metrics }) => ({ default: Metrics })))
 const Learning = lazy(() => import('./ui/Learning'))
 const Review = lazy(() => import('./ui/Review'))
 const Settings = lazy(() => import('./ui/Settings'))
@@ -37,6 +39,7 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
   const [screen, setScreen] = useState(route)
   const [progress, setProgress] = useState(seed)
   const [dictionary, setDictionary] = useState(emptyEntries)
+  const [readingGlossary, setReadingGlossary] = useState(emptyEntries)
   const [dictionaryStatus, setDictionaryStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [selection, setSelection] = useState<Entry | null>(null)
   const [customForm, setCustomForm] = useState<string | null>(null)
@@ -44,7 +47,9 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
   const [session, setSession] = useState<string[] | null>(null)
   const [now, setNow] = useState(Date.now)
   const blocked = useMemo(() => new Set(course.simplified), [course])
-  const lexicon = useMemo(() => makeLexicon(course.entries, dictionary, progress.custom), [course, dictionary, progress.custom])
+  const lexicon = useMemo(() => makeLexicon(course.entries, dictionary.length ? dictionary : readingGlossary, progress.custom),
+    [course, dictionary, readingGlossary, progress.custom])
+  const selectedPassage = passages.find((passage) => screen === 'reading/' + passage.id)
   const known = useMemo(() => new Set(Object.values(progress.cards)
     .filter((card) => Array.from(card.term).length === 1 && card.repetitions >= 2)
     .map((card) => card.term)), [progress.cards])
@@ -93,8 +98,12 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
     }).catch(() => setDictionaryStatus('error'))
   }, [course])
   useEffect(() => {
-    if (screen.startsWith('reading/') || screen === 'dictionary' || needsSavedDictionary) ensureDictionary()
+    if (screen === 'reading/paste' || screen === 'dictionary' || needsSavedDictionary) ensureDictionary()
   }, [screen, needsSavedDictionary, ensureDictionary])
+  useEffect(() => {
+    if (!selectedPassage || dictionary.length || readingGlossary.length) return
+    void dataFile<Entry[]>('reading').then(setReadingGlossary).catch(ensureDictionary)
+  }, [selectedPassage, dictionary.length, readingGlossary.length, ensureDictionary])
 
   async function change(mutate: (state: Progress) => Progress) {
     try {
@@ -127,7 +136,6 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
   function openPassage(passage: Passage) { go('reading/' + passage.id) }
   const active = screen.split('/')[0]
   const activeNav = nav.find((item) => item.id === active)
-  const selectedPassage = passages.find((passage) => screen === 'reading/' + passage.id)
   const saved = selection ? progress.saved.includes(selection.term) : false
   const isSettings = active === 'settings' || active === 'about'
   const dashboard = screen === 'home' || !activeNav && !['review', 'about'].includes(screen)
@@ -175,7 +183,7 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
             notation={progress.preferences.notation} save={save} onBack={() => go('home')} />}
           {screen === 'reading' && <ReadingHome progress={progress} open={openPassage} paste={() => go('reading/paste')} />}
           {selectedPassage && <Reader key={selectedPassage.id} passage={selectedPassage} lexicon={lexicon} progress={progress}
-            known={known} open={setSelection} add={setCustomForm} back={() => go('reading')} dictionaryStatus={dictionaryStatus}
+            known={known} open={setSelection} add={setCustomForm} back={() => go('reading')} dictionaryStatus={readingGlossary.length || dictionary.length ? 'ready' : dictionaryStatus}
             finish={async () => {
               if (progress.passages.includes(selectedPassage.id) || await change((state) => ({
                 ...state, passages: [...new Set([...state.passages, selectedPassage.id])],
@@ -190,6 +198,9 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
             change={(preferences) => { void change((state) => ({ ...state, preferences: { ...state.preferences, ...preferences } })) }}
             restore={(backup) => change(() => backup)} />}
           {screen === 'about' && <About />}
+          {activeNav && !nav.some((item) => item.id === screen) && !selectedPassage && screen !== 'reading/paste'
+            && <Empty title="找不到這個頁面" text="你可以回首頁，接著練習。"
+              action={<button className="button primary" onClick={() => go('home')}>回到首頁</button>} />}
         </Suspense>
       </main>
     </div>
@@ -197,6 +208,7 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
       {nav.slice(0, 5).map((item) => <a key={item.id} href={'#' + item.id} aria-current={item.id === active ? 'page' : undefined}>
         <item.icon size={21} strokeWidth={1.8} /><span>{'mobile' in item ? item.mobile : item.id === 'progress' ? '進度' : item.label}</span></a>)}
     </nav>
+    <Suspense fallback={<p className="dialog-loading" role="status">正在載入詞條…</p>}>
     {selection && <EntryDetail key={selection.term} entry={selection} notation={progress.preferences.notation}
       lexicon={lexicon} saved={saved} onOpen={setSelection} onClose={() => setSelection(null)}
       onSave={() => { void change((state) => ({ ...state, saved: saved
@@ -206,6 +218,7 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
         ...state, custom: [...state.custom.filter((item) => item.term !== entry.term), entry],
         saved: [...new Set([...state.saved, entry.term])],
       }))} />}
+    </Suspense>
   </div>
 }
 

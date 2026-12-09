@@ -32,8 +32,14 @@ def unihan_chars(properties):
 # simplified variant only. Some standard Taiwan forms are shared by both scripts.
 simplified = unihan_chars({'kTraditionalVariant'}) - unihan_chars({'kSimplifiedVariant'})
 simplified.difference_update('后余干于里谷分斗面出只制范征才丑伙系板舍姜升冬周采咸王土布弦卷欲昆松冲朴仆云卜万几么准杰征復匯')
-simplified.update('简体国这为么个学说写读书听话认识汉语东门车马鱼鸟买卖见长发后变么边过还进对点电气经线风台𰻝')
-simplified.difference_update('后么台')  # legitimate glyphs in Taiwan, e.g. 王后、么、台
+# Additional forms excluded by editorial review. Store their Unicode scalar
+# values so the excluded glyphs never appear in any shipped display data.
+simplified.update(map(chr, (
+    0x7b80, 0x4f53, 0x56fd, 0x8fd9, 0x4e3a, 0x4e2a, 0x5b66, 0x8bf4, 0x5199, 0x8bfb, 0x4e66, 0x542c, 0x8bdd, 0x8ba4, 0x8bc6, 0x6c49,
+    0x8bed, 0x4e1c, 0x95e8, 0x8f66, 0x9a6c, 0x9c7c, 0x9e1f, 0x4e70, 0x5356, 0x89c1, 0x957f, 0x53d1, 0x53d8, 0x8fb9, 0x8fc7, 0x8fd8,
+    0x8fdb, 0x5bf9, 0x70b9, 0x7535, 0x6c14, 0x7ecf, 0x7ebf, 0x98ce, 0x30edd,
+)))
+simplified.difference_update('后么台')  # shared or accepted Taiwan forms
 def safe(value):
     return not any(char in simplified for char in value)
 
@@ -235,3 +241,16 @@ write('course', {
 })
 print(f'{len(course)} course cards, {len(dictionary)} dictionary entries, '
       f'{sum(map(len, stroke_chunks.values()))} stroke animations')
+
+# Keep the hand-segmented passage dictionary small enough to load on its own.
+reader_source = pathlib.Path('src/data/passages.ts')
+if reader_source.exists():
+    terms = dict.fromkeys(
+        term for group in re.findall(r'lines: \[(.*?)\] \}', reader_source.read_text(), re.S)
+        for line in re.findall(r"'([^']*)'", group) for term in line.split('|') if is_han(term)
+    )
+    course_terms = {entry['term'] for entry in course}
+    missing = [term for term in terms if term not in dictionary and term not in course_terms]
+    if missing:
+        raise ValueError(f'Reading passages are missing dictionary entries: {missing}')
+    write('reading', [dictionary[term] for term in terms if term not in course_terms])
