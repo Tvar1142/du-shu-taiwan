@@ -85,7 +85,7 @@ export function validTerm(value: unknown, blocked: Set<number>): value is string
 
 export function parseBackup(source: string, blocked: Set<number>): Progress {
   const data: unknown = JSON.parse(source)
-  if (!record(data) || data.version !== 1) throw new Error('這份備份的格式或版本無法使用。')
+  if (!record(data) || data.version !== 1) throw new Error('This backup format or version is not supported.')
   const { preferences, cards, custom, saved, days, passages } = data
   if (!record(preferences) || !record(cards) || !record(days) || !Array.isArray(custom)
     || !Array.isArray(saved) || !Array.isArray(passages)
@@ -93,7 +93,7 @@ export function parseBackup(source: string, blocked: Set<number>): Progress {
     || typeof preferences.reading !== 'string' || !['always', 'unknown', 'never'].includes(preferences.reading)
     || typeof preferences.theme !== 'string' || !['system', 'light', 'dark'].includes(preferences.theme)
     || !integer(preferences.newLimit, 0, 30) || !integer(preferences.level, 1, 4)) {
-    throw new Error('這份備份的設定不完整。')
+    throw new Error('This backup is missing valid settings.')
   }
   for (const [term, card] of Object.entries(cards)) {
     if (!validTerm(term, blocked) || !record(card) || card.term !== term
@@ -101,26 +101,26 @@ export function parseBackup(source: string, blocked: Set<number>): Progress {
       || typeof card.ease !== 'number' || !Number.isFinite(card.ease) || card.ease < 1.3 || card.ease > 100
       || !integer(card.interval, 0, 36_500) || !integer(card.repetitions, 0, 1e6)
       || !integer(card.seen, 1, 1e6) || card.repetitions > card.seen || card.due < card.lastReview) {
-      throw new Error('這份備份含有無法使用的複習記錄。')
+      throw new Error('This backup contains invalid review records.')
     }
   }
   for (const [date, activity] of Object.entries(days)) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !record(activity) || !integer(activity.reviewed, 0, 1e6)
       || !integer(activity.newCards, 0, 30) || activity.newCards > activity.reviewed) {
-      throw new Error('這份備份含有無法使用的日期記錄。')
+      throw new Error('This backup contains invalid dates.')
     }
   }
   const cleanCustom: Entry[] = []
   for (const entry of custom) {
     if (!record(entry) || !validTerm(entry.term, blocked) || !validCustomFields(entry, blocked)) {
-      throw new Error('這份備份含有無法使用的自訂生詞。')
+      throw new Error('This backup contains invalid custom words.')
     }
     cleanCustom.push({ term: entry.term, zhuyin: entry.zhuyin as string, pinyin: entry.pinyin as string,
       meaning: entry.meaning as string })
   }
   if (!saved.every((term) => validTerm(term, blocked))
     || !passages.every((id) => typeof id === 'string' && /^[a-z0-9-]{1,48}$/.test(id))) {
-    throw new Error('這份備份含有無法使用的收藏或文章記錄。')
+    throw new Error('This backup contains invalid saved words or reading records.')
   }
   const verified = data as unknown as Progress
   return { ...verified, custom: [...new Map(cleanCustom.map((entry) => [entry.term, entry])).values()],

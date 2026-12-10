@@ -1,14 +1,14 @@
 # 讀島 · 臺灣華語閱讀
 
-An offline-first reading app for adults who already speak Mandarin and want to recognize Traditional Chinese as used in Taiwan. The navigation and main practice controls include English alongside Traditional Chinese. Examples and original passages use Traditional Chinese, and review answers and dictionary entries show English glosses when available.
+An offline-first reading app for adults who already speak Mandarin and want to recognize Traditional Chinese as used in Taiwan. Menus, settings, and practice instructions are in English. Examples and readings use Traditional Chinese. Tap **Show English** in an original reading to see its translation, or tap individual words for pronunciation and meanings. **Learn → Practice Zhuyin** includes all 37 symbols, tone examples, and a quiz that matches the symbols to Pinyin spellings.
 
 ## Install on iPhone
 
 1. Open the deployed site in **Safari** while connected to the internet.
 2. Tap **Share → Add to Home Screen**. If Safari shows an **Open as Web App** option, leave it on. Tap **Add**.
-3. Open **讀島** from the Home Screen while you’re still online. When the header shows **可離線使用**, the initial offline download is complete.
+3. Open **讀島** from the Home Screen while you’re still online. When the header shows **Ready offline**, the initial offline download is complete.
 
-Practice is saved in the app’s IndexedDB. In **設定 → 進度備份**, choose **匯出備份** to keep a JSON copy. On the other device, choose **匯入備份** and confirm replacement. Safari and the installed app can use separate storage containers, so start practicing in the Home Screen app or transfer a backup after installing.
+Practice is saved in the app’s IndexedDB. In **Settings → Progress backup**, choose **Export backup** to keep a JSON copy. On the other device, choose **Import backup** and confirm replacement. Safari and the installed app can use separate storage containers, so start practicing in the Home Screen app or transfer a backup after installing.
 
 ## Run and verify
 
@@ -23,7 +23,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The production output is `dist/`. To test offline manually, serve it with `npm run preview`, open the app online, wait for **可離線使用**, switch the browser offline, and reload. The development server intentionally skips service-worker registration. Playwright runs the built app, so rebuild before running the browser suite. To use system Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its absolute path.
+The production output is `dist/`. To test offline manually, serve it with `npm run preview`, open the app online, wait for **Ready offline**, switch the browser offline, and reload. The development server intentionally skips service-worker registration. Playwright runs the built app, so rebuild before running the browser suite. To use system Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its absolute path.
 
 ## Update content and redeploy
 
@@ -50,4 +50,4 @@ The production output is `dist/`. To test offline manually, serve it with `npm r
 - **Device testing.** Browser tests cover 320–430 CSS-pixel widths in Chromium. Physical iPhone installation, VoiceOver, device voice output, and the exact startup image on each model need device verification. Legacy iPhones without current Safari support may have limited PWA behavior.
 - **Storage.** Clearing website data or storage eviction can remove progress. Keep a backup and restore it from settings when needed.
 
-All bundled data attribution is listed in [the source register](data/SOURCES.md) and the app’s **關於讀島** screen.
+All bundled data attribution is listed in [the source register](data/SOURCES.md) and the app’s **About 讀島** screen.

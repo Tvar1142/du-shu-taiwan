@@ -8,7 +8,7 @@ import { dailyQueue, localDay, type Grade } from './schedule'
 import { loadProgress, markReview, updateProgress, type Progress } from './store'
 import Dashboard from './ui/Dashboard'
 import { PastedReader, Reader, ReadingHome } from './ui/Reading'
-import { Bilingual, Empty } from './ui/shared'
+import { Empty } from './ui/shared'
 
 const Dictionary = lazy(() => import('./ui/Dictionary'))
 const CustomWord = lazy(() => import('./ui/Dictionary').then(({ CustomWord }) => ({ default: CustomWord })))
@@ -18,14 +18,15 @@ const Metrics = lazy(() => import('./ui/Settings').then(({ Metrics }) => ({ defa
 const Learning = lazy(() => import('./ui/Learning'))
 const Review = lazy(() => import('./ui/Review'))
 const Settings = lazy(() => import('./ui/Settings'))
+const Sounds = lazy(() => import('./ui/Sounds'))
 
 const nav = [
-  { id: 'home', label: '首頁', english: 'Home', icon: House },
-  { id: 'learn', label: '學習路徑', english: 'Learn', mobile: '學習', icon: Layers3 },
-  { id: 'reading', label: '閱讀練習', english: 'Read', mobile: '閱讀', icon: BookOpen },
-  { id: 'dictionary', label: '字詞查詢', english: 'Lookup', mobile: '查字', icon: Search },
-  { id: 'progress', label: '學習進度', english: 'Progress', icon: TrendingUp },
-  { id: 'settings', label: '設定', english: 'Settings', icon: Settings2 },
+  { id: 'home', label: 'Home', icon: House },
+  { id: 'learn', label: 'Learn', icon: Layers3 },
+  { id: 'reading', label: 'Read', icon: BookOpen },
+  { id: 'dictionary', label: 'Lookup', icon: Search },
+  { id: 'progress', label: 'Progress', icon: TrendingUp },
+  { id: 'settings', label: 'Settings', icon: Settings2 },
 ] as const
 
 const externalChange = typeof BroadcastChannel === 'function' ? new BroadcastChannel('du-shu-progress') : undefined
@@ -64,7 +65,7 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
 
   useEffect(() => {
     const refreshTime = () => setNow(Date.now())
-    const sync = () => { void loadProgress().then(setProgress).catch(() => setNotice('無法讀取學習進度。')) }
+    const sync = () => { void loadProgress().then(setProgress).catch(() => setNotice('Could not load your progress.')) }
     const updateRoute = () => {
       setScreen(route())
       setSelection(null)
@@ -113,7 +114,7 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
       externalChange?.postMessage('changed')
       return true
     } catch {
-      setNotice('無法儲存學習進度。請確認瀏覽器允許本機儲存。')
+      setNotice('Could not save your progress. Check that your browser allows local storage.')
       return false
     }
   }
@@ -134,51 +135,52 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
   }
 
   function openPassage(passage: Passage) { go('reading/' + passage.id) }
-  const active = screen.split('/')[0]
+  const active = screen === 'learn/sounds' ? 'learn' : screen.split('/')[0]
   const activeNav = nav.find((item) => item.id === active)
   const saved = selection ? progress.saved.includes(selection.term) : false
   const isSettings = active === 'settings' || active === 'about'
   const dashboard = screen === 'home' || !activeNav && !['review', 'about'].includes(screen)
-  const activeTitle = activeNav ? activeNav.id === 'home' ? '學習總覽' : activeNav.label : screen === 'review' ? '今日複習' : '關於讀島'
+  const activeTitle = activeNav?.label ?? (screen === 'review' ? 'Daily review' : 'About')
   return <div className="app-shell">
     <a className="skip-link" href="#main" onClick={(event) => {
       event.preventDefault()
       document.getElementById('main')?.focus()
-    }}>跳到主要內容</a>
+    }}>Skip to main content</a>
     <aside className="sidebar">
       <a className="brand" href="#home"><span className="brand-icon"><BookOpen size={23} strokeWidth={1.75} /></span>
-        <span><strong>讀島</strong><small>臺灣華語閱讀</small></span></a>
-      <nav aria-label="主要導覽" className="desktop-nav">
-        {nav.slice(0, 5).map(({ id, label, english, icon: Icon }) => <a href={'#' + id} aria-current={active === id ? 'page' : undefined} key={id}>
-          <Icon size={20} strokeWidth={1.8} /><Bilingual english={english}>{label}</Bilingual></a>)}
+        <span><strong lang="zh-Hant-TW">讀島</strong><small>Taiwan Mandarin reading</small></span></a>
+      <nav aria-label="Main navigation" className="desktop-nav">
+        {nav.slice(0, 5).map(({ id, label, icon: Icon }) => <a href={'#' + id} aria-current={active === id ? 'page' : undefined} key={id}>
+          <Icon size={20} strokeWidth={1.8} /><span>{label}</span></a>)}
       </nav>
       <div className="sidebar-bottom">
-        <nav className="desktop-nav secondary-nav" aria-label="設定與關於">
-          <a href="#settings" aria-current={active === 'settings' ? 'page' : undefined}><Settings2 size={20} strokeWidth={1.8} /><Bilingual english="Settings">設定</Bilingual></a>
-          <a href="#about" aria-current={active === 'about' ? 'page' : undefined}><CircleHelp size={20} strokeWidth={1.8} /><Bilingual english="About">關於讀島</Bilingual></a>
+        <nav className="desktop-nav secondary-nav" aria-label="Settings and about">
+          <a href="#settings" aria-current={active === 'settings' ? 'page' : undefined}><Settings2 size={20} strokeWidth={1.8} />Settings</a>
+          <a href="#about" aria-current={active === 'about' ? 'page' : undefined}><CircleHelp size={20} strokeWidth={1.8} />About</a>
         </nav>
       </div>
     </aside>
     <div className="main-shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <a href="#home" className="mobile-brand"><span className="brand-icon"><BookOpen size={20} /></span>讀島</a>
+          <a href="#home" className="mobile-brand"><span className="brand-icon"><BookOpen size={20} /></span><span lang="zh-Hant-TW">讀島</span></a>
           <span className="topbar-title">{activeTitle}</span>
           <div className="topbar-actions">
-            {offline && <span className="offline-chip"><CloudOff size={15} /><Bilingual english="Ready offline">可離線使用</Bilingual></span>}
-            <a href={isSettings ? '#about' : '#settings'} className="icon-button mobile-settings" aria-label={isSettings ? '關於讀島 About' : '設定 Settings'}>
+            {offline && <span className="offline-chip"><CloudOff size={15} />Ready offline</span>}
+            <a href={isSettings ? '#about' : '#settings'} className="icon-button mobile-settings" aria-label={isSettings ? 'About' : 'Settings'}>
               {isSettings ? <CircleHelp size={21} /> : <Settings2 size={21} />}</a>
           </div>
         </div>
       </header>
       <main id="main" className={'content ' + (dashboard ? 'content-dashboard' : '')} tabIndex={-1}>
         {notice && <p role="alert" className="error page-error">{notice}</p>}
-        <Suspense fallback={<p className="muted" role="status">載入中…</p>}>
+        <Suspense fallback={<p className="muted" role="status">Loading…</p>}>
           {dashboard && <Dashboard progress={progress} due={queue.due.length} fresh={queue.fresh.length} known={known.size}
             coverage={coverage} start={start} learn={() => go('learn')} reading={() => go('reading')}
             open={openPassage} metrics={() => go('progress')} now={now} />}
           {screen === 'learn' && <Learning course={course.entries} progress={progress} start={start} open={setSelection}
             onLevel={(level) => { void change((state) => ({ ...state, preferences: { ...state.preferences, level } })) }} />}
+          {screen === 'learn/sounds' && <Sounds />}
           {screen === 'review' && <Review terms={session ?? queue.terms} lexicon={lexicon} pool={course.entries}
             notation={progress.preferences.notation} save={save} onBack={() => go('home')} />}
           {screen === 'reading' && <ReadingHome progress={progress} open={openPassage} paste={() => go('reading/paste')} />}
@@ -198,17 +200,17 @@ function AppContent({ course, seed, offline }: { course: CourseData; seed: Progr
             change={(preferences) => { void change((state) => ({ ...state, preferences: { ...state.preferences, ...preferences } })) }}
             restore={(backup) => change(() => backup)} />}
           {screen === 'about' && <About />}
-          {activeNav && !nav.some((item) => item.id === screen) && !selectedPassage && screen !== 'reading/paste'
-            && <Empty title="找不到這個頁面" text="你可以回首頁，接著練習。"
-              action={<button className="button primary" onClick={() => go('home')}>回到首頁</button>} />}
+          {activeNav && !nav.some((item) => item.id === screen) && !selectedPassage && screen !== 'reading/paste' && screen !== 'learn/sounds'
+            && <Empty title="Page not found" text="Continue practicing from Home."
+              action={<button className="button primary" onClick={() => go('home')}>Back to Home</button>} />}
         </Suspense>
       </main>
     </div>
-    <nav className="mobile-nav" aria-label="主要導覽">
+    <nav className="mobile-nav" aria-label="Main navigation">
       {nav.slice(0, 5).map((item) => <a key={item.id} href={'#' + item.id} aria-current={item.id === active ? 'page' : undefined}>
-        <item.icon size={21} strokeWidth={1.8} /><Bilingual english={item.english}>{'mobile' in item ? item.mobile : item.id === 'progress' ? '進度' : item.label}</Bilingual></a>)}
+        <item.icon size={21} strokeWidth={1.8} /><span>{item.label}</span></a>)}
     </nav>
-    <Suspense fallback={<p className="dialog-loading" role="status">正在載入詞條…</p>}>
+    <Suspense fallback={<p className="dialog-loading" role="status">Loading word details…</p>}>
     {selection && <EntryDetail key={selection.term} entry={selection} notation={progress.preferences.notation}
       lexicon={lexicon} saved={saved} onOpen={setSelection} onClose={() => setSelection(null)}
       onSave={() => { void change((state) => ({ ...state, saved: saved
@@ -232,8 +234,8 @@ export default function App({ offline }: { offline: boolean }) {
   useEffect(initialize, [initialize])
   if (data) return <AppContent course={data[0]} seed={data[1]} offline={offline} />
   return <main className="startup">
-    {error ? <Empty title="無法開啟讀島" text="請確認連線正常，而且瀏覽器允許儲存學習資料。"
-      action={<button className="button primary" onClick={initialize}>再試一次</button>} />
-      : <><img src={import.meta.env.BASE_URL + 'icon-192.png'} alt="" width="74" height="74" /><p role="status">讀島準備中…</p></>}
+    {error ? <Empty title="Could not open the app" text="Check your internet connection and allow local storage in your browser."
+      action={<button className="button primary" onClick={initialize}>Try again</button>} />
+      : <><img src={import.meta.env.BASE_URL + 'icon-192.png'} alt="" width="74" height="74" /><p role="status">Getting your practice ready…</p></>}
   </main>
 }

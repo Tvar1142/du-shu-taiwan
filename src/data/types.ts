@@ -15,8 +15,8 @@ export interface Entry {
 }
 
 export const levels = [
-  { name: '生活起步', band: '入門 A1', description: '從每天都會說的字開始。' },
-  { name: '生活常用', band: '基礎 A2', description: '讀懂出門、購物和約見面的實用詞。' },
-  { name: '自在閱讀', band: '進階 B1', description: '讀懂較完整的訊息、活動與公告。' },
-  { name: '閱讀日常', band: '高階 B2', description: '練習社區公告、交通資訊與新聞短文。' },
+  { name: 'First steps', band: 'A1', description: 'Start with characters and words you hear every day.' },
+  { name: 'Everyday words', band: 'A2', description: 'Read words for shopping, getting around, and meeting up.' },
+  { name: 'Read with confidence', band: 'B1', description: 'Read longer messages, event details, and public notices.' },
+  { name: 'Read independently', band: 'B2', description: 'Practice reading community notices, transit updates, and short news items.' },
 ] as const

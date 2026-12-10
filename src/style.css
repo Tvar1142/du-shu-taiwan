@@ -302,14 +302,55 @@ button.chip[aria-pressed="true"], button.chip:hover { background: var(--accent-s
 }
 .dialog-loading { position: fixed; z-index: 20; bottom: 6rem; left: 50%; transform: translateX(-50%); padding: .7rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: .7rem; box-shadow: var(--shadow); }
 
-.bilingual { display: inline-grid; gap: .14em; line-height: 1.2; }
-.bilingual small { font-size: .74em; font-weight: 540; }
-.english-help { font-size: .9rem; }
-.mobile-nav a .bilingual { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
-.mobile-nav a .bilingual small { font-size: .65rem; }
-.mobile-nav a { min-height: 3.6rem; }
-.desktop-nav a .bilingual small { font-size: .74rem; }
-.page-intro h1 .bilingual small { color: var(--muted); font-size: .55em; }
-.hero-button .bilingual { text-align: left; }
+.secondary-meaning { font-size: .9rem; }
+.mobile-nav a { min-height: 3.6rem; min-width: 0; overflow-wrap: anywhere; }
+.mobile-nav a span { max-width: 100%; }
 .hero-button { min-width: min(100%, 10rem); }
-.offline-chip .bilingual small { font-size: .65rem; }
+
+.practice-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  padding: .9rem;
+  color: var(--text);
+}
+.practice-link:hover { border-color: var(--accent); }
+.practice-link strong, .practice-link small { display: block; }
+.practice-link small { color: var(--muted); font-size: .82rem; }
+.sound-link-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .7rem;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+.sound-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+  gap: .55rem;
+  margin-top: .75rem;
+}
+.tone-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.sound-symbol {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .25rem;
+  padding: .65rem .35rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: .7rem;
+  text-align: center;
+  font-weight: 650;
+}
+.sound-symbol:hover { background: var(--accent-soft); }
+.sound-symbol strong { color: var(--accent-strong); font-size: 1.65rem; line-height: 1.25; }
+.sound-symbol small { display: flex; gap: .3rem; align-items: center; color: var(--muted); font-size: .75rem; font-weight: 500; }
+.quiz-symbol { color: var(--accent-strong); font-weight: 750; font-size: clamp(3rem, 13vw, 5.4rem); line-height: 1.15; }
+.passage-original-title { margin: .75rem 0 .35rem; }
+.passage-translation { margin: .1rem 0 .6rem; color: var(--muted); }

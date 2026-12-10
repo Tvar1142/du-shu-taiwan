@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: '讀島 · 臺灣華語閱讀',
         short_name: '讀島',
-        lang: 'zh-Hant-TW',
+        lang: 'en',
         start_url: './',
         scope: './',
         display: 'standalone',
