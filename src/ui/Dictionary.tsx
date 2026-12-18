@@ -58,7 +58,7 @@ export function EntryDetail({ entry, notation, lexicon, saved, onSave, onOpen, o
       </p>
       <div className="definition"><WordMeaning entry={entry} /></div>
       {entry.example && <p className="example" lang="zh-Hant-TW">{entry.example}</p>}
-      <div className="actions"><WordAudio term={entry.term} /><SaveButton saved={saved} onClick={onSave} /></div>
+      <div className="actions"><WordAudio term={entry.term} zhuyin={entry.zhuyin} /><SaveButton saved={saved} onClick={onSave} /></div>
     </div>
     {details && <section className="detail-section">
       <h3>Character breakdown</h3>

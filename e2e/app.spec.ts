@@ -79,18 +79,25 @@ test('looks up Traditional words, plays stroke data and reads pasted text offlin
 test('reveals an English menu translation and practices Zhuyin from the offline cache', async ({ page, context }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.addInitScript(() => {
-    document.addEventListener('DOMContentLoaded', () => {
-      const played: string[] = []
-      Reflect.set(window, 'playedZhuyinExamples', played)
-      Object.defineProperty(window, 'speechSynthesis', {
-        value: { getVoices: () => [], cancel: () => {}, speak: (utterance: SpeechSynthesisUtterance) => played.push(utterance.text) },
-      })
-    })
+    Object.defineProperty(window, 'speechSynthesis', { value: undefined })
+    const played: string[] = []
+    Reflect.set(window, 'playedPronunciations', played)
+    const nativePlay = HTMLAudioElement.prototype.play
+    HTMLAudioElement.prototype.play = function () {
+      this.addEventListener('playing', () => played.push(this.currentSrc), { once: true })
+      return nativePlay.call(this)
+    }
   })
   await page.goto('/')
   await expect(page.getByText('Ready offline')).toBeVisible({ timeout: 30_000 })
   await context.setOffline(true)
   await page.reload()
+  await page.getByRole('button', { name: 'Start review' }).click()
+  await page.getByRole('button', { name: 'Show answer' }).click()
+  await expect(page.getByText(/ㄨㄛˇ/)).toBeVisible()
+  await page.getByRole('button', { name: 'Play audio' }).click()
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, 'playedPronunciations'))).toEqual([expect.stringContaining('/audio/words/')])
+  await page.getByRole('button', { name: 'Leave review' }).click()
   await page.getByRole('button', { name: /Night market menu/ }).click()
   await expect(page.getByText('Rice ball: NT$40')).toHaveCount(0)
   await page.getByRole('button', { name: 'Show English' }).click()
@@ -103,8 +110,18 @@ test('reveals an English menu translation and practices Zhuyin from the offline 
   await expect(page.getByRole('heading', { name: 'Practice Zhuyin' })).toBeVisible()
   await expect(page.locator('.sound-grid:not(.tone-grid) button')).toHaveCount(37)
   await expect(page.locator('.tone-grid button')).toHaveCount(5)
-  await page.getByRole('button', { name: 'Play ㄅ, Pinyin b, example bā', exact: true }).click()
-  expect(await page.evaluate(() => Reflect.get(window, 'playedZhuyinExamples'))).toEqual(['八'])
+  await page.getByRole('button', { name: 'Play symbol ㄅ, Pinyin b. Example word 八, bā', exact: true }).click()
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, 'playedPronunciations'))).toEqual([
+    expect.stringContaining('/audio/words/'),
+    expect.stringContaining('/audio/zhuyin/f1.mp3'),
+  ])
+  const range = await page.evaluate(async () => {
+    const response = await fetch('./audio/zhuyin/f1.mp3', { headers: { Range: 'bytes=0-63' } })
+    return [response.status, (await response.arrayBuffer()).byteLength]
+  })
+  expect(range).toEqual([206, 64])
+  await page.getByRole('button', { name: /Play Neutral/ }).click()
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, 'playedPronunciations'))).toHaveLength(3)
   await page.getByRole('button', { name: 'Quiz', exact: true }).click()
   for (let index = 0; index < 8; index += 1) {
     await page.locator('.options button').first().click()
@@ -114,4 +131,10 @@ test('reveals an English menu translation and practices Zhuyin from the offline 
   await expect(page.getByRole('heading', { name: 'Round complete' })).toBeVisible()
   await page.getByRole('button', { name: 'Try another round' }).click()
   await expect(page.getByText('Question 1 of 8')).toBeVisible()
+  await page.getByRole('link', { name: 'Read', exact: true }).click()
+  await page.getByRole('button', { name: 'Paste text' }).click()
+  await page.getByLabel('Paste Traditional Chinese').fill('早安！')
+  await page.getByRole('button', { name: 'Analyze text' }).click()
+  await page.getByRole('button', { name: 'Read the opening aloud' }).click()
+  await expect(page.getByRole('status')).toContainText('Audio couldn’t start.')
 })

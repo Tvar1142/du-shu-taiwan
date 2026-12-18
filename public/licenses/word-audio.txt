@@ -1,0 +1,184 @@
+Mandarin pronunciation recordings from Wikimedia Commons.
+The table lists the original file, the credited creator, and the license.
+Audio was converted to MP3. The spoken content was preserved.
+Bundled clips use Standard Mandarin readings that match the displayed pronunciations. Speakers may have accents from different regions.
+
+word-084.mp3 · 我 · File:Zh-wǒ.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-w%C7%92.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-085.mp3 · 我們 · File:Zh-wǒmen.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-w%C7%92men.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-006.mp3 · 八 · File:Zh-bā.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-b%C4%81.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-050.mp3 · 麻 · File:Zh-má.ogg
+Yue Tan · CC BY-SA 3.0 us
+https://commons.wikimedia.org/wiki/File:Zh-m%C3%A1.ogg
+https://creativecommons.org/licenses/by-sa/3.0/us/deed.en
+
+word-053.mp3 · 馬 · File:Zh-mǎ.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-m%C7%8E.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-049.mp3 · 罵 · File:Zh-mà.ogg
+Yue Tan · CC BY-SA 3.0 us
+https://commons.wikimedia.org/wiki/File:Zh-m%C3%A0.ogg
+https://creativecommons.org/licenses/by-sa/3.0/us/deed.en
+
+word-047.mp3 · 嗎 · File:Zh-ma.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-ma.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-058.mp3 · 你 · File:Zh-nǐ.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-n%C7%90.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-071.mp3 · 是, 事 · File:Zh-shì.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-sh%C3%AC.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-012.mp3 · 的, 得 · File:Zh-de.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-de.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-099.mp3 · 一, 衣 · File:Zh-yī.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-y%C4%AB.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-095.mp3 · 一起 · File:Zh-yìqǐ.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-y%C3%ACq%C7%90.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-102.mp3 · 有 · File:Zh-yǒu.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-y%C7%92u.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-051.mp3 · 沒有 · File:Zh-méiyǒu.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-m%C3%A9iy%C7%92u.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-109.mp3 · 在 · File:Zh-zài.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-z%C3%A0i.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-087.mp3 · 現在 · File:Zh-xiànzài.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-xi%C3%A0nz%C3%A0i.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-066.mp3 · 人 · File:Zh-rén.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-r%C3%A9n.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-090.mp3 · 學 · File:Zh-xué.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-xu%C3%A9.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-091.mp3 · 學校 · File:Zh-xuéxiào.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-xu%C3%A9xi%C3%A0o.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-030.mp3 · 好 · File:Zh-hǎo.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-h%C7%8Eo.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-031.mp3 · 好吃 · File:Zh-hǎochī.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-h%C7%8Eoch%C4%AB.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-003.mp3 · 不 · File:Zh-bù.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-b%C3%B9.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-061.mp3 · 去 · File:Zh-qù.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-q%C3%B9.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-010.mp3 · 出去 · File:Zh-chūqù.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-ch%C5%ABq%C3%B9.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-067.mp3 · 日 · File:Zh-rì.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-r%C3%AC.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-009.mp3 · 吃 · File:Zh-chī.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-ch%C4%AB.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-035.mp3 · 吃 · File:Zh-jí.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-j%C3%AD.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-069.mp3 · 水 · File:Zh-shuǐ.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-shu%C7%90.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-075.mp3 · 書 · File:Zh-shū.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-sh%C5%AB.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-097.mp3 · 也 · File:Zh-yě.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-y%C4%9B.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-001.mp3 · 啊 · File:Zh-a.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-a.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-002.mp3 · 吧 · File:Zh-ba.ogg
+Yue Tan · CC BY-SA 3.0 us
+https://commons.wikimedia.org/wiki/File:Zh-ba.ogg
+https://creativecommons.org/licenses/by-sa/3.0/us/deed.en
+
+word-004.mp3 · 不過 · File:Zh-bùguò.ogg
+Yue Tan · CC BY-SA 3.0 us
+https://commons.wikimedia.org/wiki/File:Zh-b%C3%B9gu%C3%B2.ogg
+https://creativecommons.org/licenses/by-sa/3.0/us/deed.en
+
+word-005.mp3 · 不用 · File:Zh-búyòng.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-b%C3%BAy%C3%B2ng.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-007.mp3 · 杯 · File:Zh-bēi.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-b%C4%93i.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en
+
+word-008.mp3 · 車站 · File:Zh-chēzhàn.ogg
+Wei Gao, Vion Nicolas · CC BY 2.0 fr
+https://commons.wikimedia.org/wiki/File:Zh-ch%C4%93zh%C3%A0n.ogg
+https://creativecommons.org/licenses/by/2.0/fr/deed.en

@@ -45,7 +45,7 @@ function CardPrompt({ entry, pool, mode: initialMode, notation, save }: {
   return <section className="panel review-card">
     <span className="chip muted-chip">{mode === 'audio' ? 'Listen and match' : mode === 'context' ? 'Read in context' : 'Read and recall'}</span>
     {mode === 'audio' ? <><ListeningLabel /><h2>Which word did you hear?</h2>
-      <WordAudio term={entry.term} label="Listen" />
+      <WordAudio term={entry.term} zhuyin={entry.zhuyin} label="Listen" />
       <button className="button subtle" disabled={answered} onClick={() => setMode('recall')}>Switch to reading</button></>
       : mode === 'context' ? <><h2>What does the highlighted word mean?</h2><p className="context-sentence han" lang="zh-Hant-TW">
         {entry.example?.split(entry.term).map((part, index) => <span key={index}>{index > 0 && <mark>{entry.term}</mark>}{part}</span>)}
@@ -63,7 +63,7 @@ function CardPrompt({ entry, pool, mode: initialMode, notation, save }: {
       <p className="pronunciation" lang="zh-Hant-TW">{entry.term} · {pronunciation(entry, notation)}</p>
       <WordMeaning entry={entry} />
       {entry.example && mode !== 'context' && <p className="example" lang="zh-Hant-TW">{entry.example}</p>}
-      <WordAudio term={entry.term} />
+      <WordAudio term={entry.term} zhuyin={entry.zhuyin} />
       {mode === 'recall' ? <div className="grade-buttons">{grades.map((grade) =>
         <button key={grade.value} className={'button ' + grade.className} disabled={pending} onClick={() => void submit(grade.value)}>{grade.label}</button>)}</div>
         : <button className="button primary" disabled={pending} onClick={() => void submit(answer === correct ? 4 : 0)}>Next<ArrowRight size={18} /></button>}

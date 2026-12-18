@@ -106,9 +106,11 @@ export function About() {
         <li>Character frequencies are based on Hermit Dave’s <a href="https://github.com/hermitdave/FrequencyWords/tree/master/content/2018/zh_tw" target="_blank" rel="noreferrer">FrequencyWords Traditional Chinese subtitle data</a> under CC BY-SA 4.0.</li>
         <li>Some character decompositions are adapted from Shaunak Kishore’s <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noreferrer">Make Me a Hanzi</a> (LGPL-3.0 or later). Character filtering uses <a href="https://www.unicode.org/license.txt" target="_blank" rel="noreferrer">Unicode Unihan</a> (Unicode License v3).</li>
         <li>Stroke vectors come from <a href="https://github.com/chanind/hanzi-writer-data" target="_blank" rel="noreferrer">Hanzi Writer Data</a>, derived from Make Me a Hanzi and Arphic fonts under the <a href={import.meta.env.BASE_URL + 'licenses/ARPHICPL.TXT'}>Arphic Public License</a>.</li>
+        <li>Zhuyin symbol recordings are from the 2017 Ministry of Education <a href="https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/juyin/index.html" target="_blank" rel="noreferrer">Mandarin Phonetic Symbols Handbook</a> open components, under CC BY 4.0. Adapted to MP3. <a href={import.meta.env.BASE_URL + 'licenses/moe-zhuyin-audio.txt'}>Audio license notice</a>.</li>
+        <li>Selected word and tone recordings are from Wikimedia Commons. <a href={import.meta.env.BASE_URL + 'licenses/word-audio.txt'}>Recording credits and licenses</a>.</li>
         <li>Original readings, translations, glosses, and character notes are credited to the 讀島 contributors under CC BY 4.0.</li>
       </ul>
     </section>
-    <Hint>Audio uses your device’s Mandarin voices. Some need a connection or may use a different regional pronunciation.</Hint>
+    <Hint>The Zhuyin chart and selected words have built-in recordings. Other words and pasted text use your device’s Mandarin voices, which may need a connection.</Hint>
   </div>
 }

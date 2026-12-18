@@ -78,6 +78,23 @@ def normalize(value):
     return ''.join(c for c in unicodedata.normalize('NFD', value.lower()) if c.isalpha())
 
 overrides = {
+    '我': ('ㄨㄛˇ', 'wǒ'),
+    '日': ('ㄖˋ', 'rì'),
+    '樣': ('ㄧㄤˋ', 'yàng'),
+    '大家': ('ㄉㄚˋ ㄐㄧㄚ', 'dà jiā'),
+    '車': ('ㄔㄜ', 'chē'),
+    '怎': ('ㄗㄣˇ', 'zěn'),
+    '它們': ('ㄊㄚ ˙ㄇㄣ', 'tā men'),
+    '次': ('ㄘˋ', 'cì'),
+    '錯': ('ㄘㄨㄛˋ', 'cuò'),
+    '請': ('ㄑㄧㄥˇ', 'qǐng'),
+    '麼': ('˙ㄇㄜ', 'me'),
+    '個': ('ㄍㄜˋ', 'gè'),
+    '子': ('ㄗˇ', 'zǐ'),
+    '只': ('ㄓˇ', 'zhǐ'),
+    '現場': ('ㄒㄧㄢˋ ㄔㄤˇ', 'xiàn chǎng'),
+    '法': ('ㄈㄚˇ', 'fǎ'),
+    '作': ('ㄗㄨㄛˋ', 'zuò'),
     '你好': ('ㄋㄧˊ ㄏㄠˇ', 'ní hǎo'),
     '的': ('˙ㄉㄜ', 'de'), '了': ('˙ㄌㄜ', 'le'), '嗎': ('˙ㄇㄚ', 'ma'),
     '和': ('ㄏㄜˊ', 'hé'), '學校': ('ㄒㄩㄝˊ ㄒㄧㄠˋ', 'xué xiào'),
@@ -92,6 +109,15 @@ overrides = {
     '訊息': ('ㄒㄩㄣˋ ㄒㄧˊ', 'xùn xí'), '等一下': ('ㄉㄥˇ ㄧˊ ㄒㄧㄚˋ', 'děng yí xià'),
     '一下': ('ㄧˊ ㄒㄧㄚˋ', 'yí xià'), '一起': ('ㄧˋ ㄑㄧˇ', 'yì qǐ'),
     '不是': ('ㄅㄨˊ ㄕˋ', 'bú shì'), '不用': ('ㄅㄨˊ ㄩㄥˋ', 'bú yòng'),
+}
+
+gloss_overrides = {
+    '個': 'common measure word for people and objects',
+    '麼': 'suffix in question words such as 什麼 and 怎麼',
+    '只': 'only; just',
+    '法': 'law; rule; method',
+    '作': 'to do; to make; to create',
+    '錯': 'wrong; mistaken; a mistake',
 }
 
 decomposition = {}
@@ -140,6 +166,7 @@ def make_entry(term, meaning=None, gloss=None):
     if not reading:
         return None
     zhuyin, pinyin = reading
+    gloss = gloss or gloss_overrides.get(term)
     if not gloss and english.get(term):
         matched = next((value for key, value in english[term] if key == normalize(pinyin)), english[term][0][1])
         gloss = matched[:230]

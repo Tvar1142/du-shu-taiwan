@@ -1,7 +1,7 @@
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, CircleHelp, Headphones, Info, Plus, Volume2, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Entry } from '../data/types'
-import { speak } from '../audio'
+import { playPronunciation, type PlaybackState } from '../audio'
 import type { Preferences } from '../store'
 
 export type OpenEntry = (entry: Entry) => void
@@ -18,16 +18,16 @@ export function pronunciation(entry: Entry, notation: Preferences['notation']) {
   return (notation === 'pinyin' ? entry.pinyin : entry.zhuyin) || entry.zhuyin || entry.pinyin
 }
 
-export function WordAudio({ term, label = 'Play audio', onFailure }: {
-  term: string; label?: string; onFailure?: () => void
-}) {
-  const [failed, setFailed] = useState(false)
+export function WordAudio({ term, zhuyin, label = 'Play audio' }: { term: string; zhuyin?: string; label?: string }) {
+  const [playback, setPlayback] = useState<PlaybackState>('idle')
+  const stop = useRef<(() => void) | undefined>(undefined)
+  useEffect(() => () => stop.current?.(), [term, zhuyin])
   return <div className="audio-control">
     <button className="button secondary" type="button" onClick={() => {
-      setFailed(false)
-      speak(term, () => { setFailed(true); onFailure?.() })
+      stop.current = playPronunciation({ term, zhuyin }, setPlayback)
     }}><Volume2 size={18} />{label}</button>
-    {failed && <small role="status">Audio is unavailable.</small>}
+    {playback === 'loading' && <span className="muted" role="status">Starting audio…</span>}
+    {playback === 'error' && <small role="status">Audio couldn’t start. Tap again, or check that your device has a Mandarin voice.</small>}
   </div>
 }
 

@@ -10,6 +10,9 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
       manifest: {
         name: '讀島 · 臺灣華語閱讀',
         short_name: '讀島',
@@ -25,9 +28,8 @@ export default defineConfig({
           { src: 'maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: {
-        globPatterns: ['**/*.{html,css,js,png,webp,json,woff2,txt,TXT}'],
-        cleanupOutdatedCaches: true,
+      injectManifest: {
+        globPatterns: ['**/*.{html,css,js,png,webp,json,woff2,txt,TXT,mp3,flac,pdf}'],
       },
     }),
   ],
